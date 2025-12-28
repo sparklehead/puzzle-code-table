@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Puzzle Code Table</title>
+  <style>
+    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; padding: 24px; }
+    table { border-collapse: collapse; width: 100%; max-width: 900px; }
+    th, td { border: 1px solid #ccc; padding: 10px; }
+    td:first-child, th:first-child { text-align: center; font-weight: 600; vertical-align: middle; }
+    td:nth-child(2) {
+      text-align: center;
+      font-weight: 600;
+    }
+
+    /* Ensure first puzzle title in each section matches others */
+    tr.group-blue:first-of-type td:nth-child(2),
+    tr.group-orange:first-of-type td:nth-child(2),
+    tr.group-red:first-of-type td:nth-child(2),
+    tr.group-purple:first-of-type td:nth-child(2),
+    tr.group-green:first-of-type td:nth-child(2) {
+      text-align: center;
+      font-weight: 600;
+    }
+    th { background: #f4f4f4; }
+
+table {
+  table-layout: fixed;
+}
+
+th:nth-child(1),
+td:nth-child(1) {
+  width: 22%;
+}
+
+th:nth-child(2),
+td:nth-child(2) {
+  width: 38%;
+}
+
+th:nth-child(3),
+td:nth-child(3) {
+  width: 25%;
+}
+
+th:nth-child(4),
+td:nth-child(4) {
+  width: 15%;
+}
+
+    
+    input[type="text"] {
+      font-family: "Courier New", monospace;
+      width: 100%;
+      max-width: 15ch;
+      padding: 6px;
+      font-size: 16px;
+      box-sizing: border-box;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .status { font-weight: 700; font-size: 18px; text-align: center; }
+    .correct { color: green; }
+    .incorrect { color: red; }
+
+    .group-blue { background:#e6f0ff; }
+    .group-orange { background:#fff1e6; }
+    .group-red { background:#fbe9e9; }
+    .group-purple { background:#f3e9fb; }
+    .group-green { background:#e9f7ee; }
+
+ .zone-merged {
+  text-align: center;
+  font-size: 18px;
+  letter-spacing: 2px;
+  line-height: 1.3;
+  font-weight: 700;
+  vertical-align: middle;
+  padding: 10px;
+}
+
+.zone-merged span {
+  display: block;
+  margin-top: 8px;
+  max-width: 100%;
+  font-size: 14px;
+  line-height: 1.3;
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: normal;
+}
+
+  tbody td:first-child {
+  vertical-align: middle;
+}  
+
+    tr.correct-row { opacity: 0.65; }
+  </style>
+</head>
+<body>
+
+<h1>Puzzle Code Entry</h1>
+<p>Enter the passcode for each puzzle (case sensitive). Nothing will be checked until Enter is pressed.</p>
+
+<table>
+  <colgroup>
+    <col style="width:22%">
+    <col style="width:38%">
+    <col style="width:25%">
+    <col style="width:15%">
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Zone</th>
+      <th>Puzzle</th>
+      <th>Code</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+
+    <tr class="group-blue">
+      <td class="zone-merged" rowspan="4">Bob's Basically<br>Not OK Computer</td>
+      <td>Karma Police</td>
+      <td><input type="text" maxlength="15" data-key="bobs-karma" /></td>
+      <td class="status"></td>
+    </tr>
+    <tr class="group-blue"><td>No Alarms and No Surprises</td><td><input type="text" maxlength="15" data-key="basically-alarms" /></td><td class="status"></td></tr>
+    <tr class="group-blue"><td>Cosmo's 12 Hot Tips for a Perfect 1997</td><td><input type="text" maxlength="15" data-key="notok-cosmo" /></td><td class="status"></td></tr>
+    <tr class="group-blue"><td>Electioneering</td><td><input type="text" maxlength="15" data-key="computer-electioneering" /></td><td class="status"></td></tr>
+
+    <tr class="group-orange">
+      <td class="zone-merged" rowspan="4">In Rainbow Room</td>
+      <td>Jigsaw Falling Into Place</td><td><input type="text" maxlength="15" data-key="the-jigsaw" /></td><td class="status"></td>
+    </tr>
+    <tr class="group-orange"><td>House of Weird Fish Cards</td><td><input type="text" maxlength="15" data-key="in-house" /></td><td class="status"></td></tr>
+    <tr class="group-orange"><td>Bodysnatchers</td><td><input type="text" maxlength="15" data-key="rainbow-fishes" /></td><td class="status"></td></tr>
+    <tr class="group-orange"><td>15 Steps</td><td><input type="text" maxlength="15" data-key="room-steps" /></td><td class="status"></td></tr>
+
+    <tr class="group-red">
+      <td class="zone-merged" rowspan="4">Hail to the<br>Mind Flayer</td>
+      <td>Moon to the Sail</td><td><input type="text" maxlength="15" data-key="hail-where" /></td><td class="status"></td>
+    </tr>
+    <tr class="group-red"><td>We Suck Young Blood</td><td><input type="text" maxlength="15" data-key="tothe-blood" /></td><td class="status"></td></tr>
+    <tr class="group-red"><td>X Will Mark the Place</td><td><input type="text" maxlength="15" data-key="mind-httt3" /></td><td class="status"></td></tr>
+    <tr class="group-red"><td>Scatter Brains</td><td><input type="text" maxlength="15" data-key="flayer-scribblio" /></td><td class="status"></td></tr>
+
+    <tr class="group-purple">
+      <td class="zone-merged" rowspan="4">Kid 11 Lab</td>
+      <td>Everything in Its Right Place</td><td><input type="text" maxlength="15" data-key="the-everything" /></td><td class="status"></td>
+    </tr>
+    <tr class="group-purple"><td>How to Disappear Completely</td><td><input type="text" maxlength="15" data-key="kid-disappear" /></td><td class="status"></td></tr>
+    <tr class="group-purple"><td>Treefingers</td><td><input type="text" maxlength="15" data-key="11-anthem" /></td><td class="status"></td></tr>
+    <tr class="group-purple"><td>Motion Picture Soundtrack</td><td><input type="text" maxlength="15" data-key="lab-motion" /></td><td class="status"></td></tr>
+
+    <tr class="group-green">
+      <td class="zone-merged" rowspan="4">The King of Vines</td>
+      <td>The King of Magpies Song</td><td><input type="text" maxlength="15" data-key="the-kol1" /></td><td class="status"></td>
+    </tr>
+    <tr class="group-green"><td>Give Up the Ghost</td><td><input type="text" maxlength="15" data-key="king-kol2" /></td><td class="status"></td></tr>
+    <tr class="group-green"><td>Knives Out</td><td><input type="text" maxlength="15" data-key="of-kol3" /></td><td class="status"></td></tr>
+    <tr class="group-green"><td>Codex</td><td><input type="text" maxlength="15" data-key="vines-kol4" /></td><td class="status"></td></tr>
+
+  </tbody>
+</table>
+
+<!-- Final Escape Stage -->
+<div id="final-stage" style="display:none; margin-top:40px; padding:20px; border-top:3px solid #000;">
+  <div id="outlier-stage">
+    <p style="font-size:20px; font-weight:700;">
+      Vecna’s dream world is crumbling. The way out is through the outlier.<br>
+      Find the incorrectly located puzzle and enter its passcode to escape:
+    </p>
+    <input id="outlier-input" type="text" maxlength="15" style="font-size:18px; padding:6px;" />
+    <span id="outlier-status" style="margin-left:12px; font-weight:700;"></span>
+  </div>
+
+  <div id="escape-stage" style="display:none; margin-top:24px;">
+    <h2>4 DIGIT ESCAPE CODE:</h2>
+    <p>
+      First letter<br>
+      Second letter<br>
+      Third letter – Fifth letter<br>
+      Fourth letter
+    </p>
+  </div>
+</div>
+
+<script>
+const correctCodes = {
+  'bobs-karma': 'IDIOTEQUE',
+  'basically-alarms': 'BLOOM',
+  'notok-cosmo': 'NUDE',
+  'computer-electioneering': 'BONES',
+
+  'the-jigsaw': 'JUST',
+  'in-house': 'SWORDFISH',
+  'rainbow-fishes': 'CREEP',
+  'room-steps': 'RECKONER',
+
+  'hail-where': 'BACKDRIFTS',
+  'tothe-blood': 'TOURIST',
+  'mind-httt3': 'GALLOWS',
+  'flayer-scribblio': 'ARPEGGI',
+
+  'the-everything': 'LUCKY',
+  'kid-disappear': 'AIRBAG',
+  '11-anthem': 'VIDEOTAPE',
+  'lab-motion': 'OPTIMISTIC',
+
+  'the-kol1': 'CODEX',
+  'king-kol2': 'ALIVE',
+  'of-kol3': 'FERAL',
+  'vines-kol4': 'DAYDREAMING'
+};
+
+const enteredCodes = {};
+
+const sectionConfigs = [
+  { keys:['bobs-karma','basically-alarms','notok-cosmo','computer-electioneering'], message:'CONGRATULATIONS! YOU HAVE RESCUED THOM FROM THE DREAMSCAPE.' },
+  { keys:['the-jigsaw','in-house','rainbow-fishes','room-steps'], message:'CONGRATULATIONS! YOU HAVE RESCUED ED FROM THE DREAMSCAPE.' },
+  { keys:['hail-where','tothe-blood','mind-httt3','flayer-scribblio'], message:'CONGRATULATIONS! YOU HAVE RESCUED COLIN FROM THE DREAMSCAPE.' },
+  { keys:['the-everything','kid-disappear','11-anthem','lab-motion'], message:'CONGRATULATIONS! YOU HAVE RESCUED PHIL FROM THE DREAMSCAPE.' },
+  { keys:['the-kol1','king-kol2','of-kol3','vines-kol4'], message:'CONGRATULATIONS! YOU HAVE RESCUED JONNY FROM THE DREAMSCAPE.' }
+];
+
+function validateInput(input) {
+  const key = input.dataset.key;
+  const row = input.closest('tr');
+  const status = row.querySelector('.status');
+
+  if (input.value === correctCodes[key]) {
+    status.textContent = '✓';
+    status.className = 'status correct';
+    row.classList.add('correct-row');
+    input.disabled = true;
+    enteredCodes[key] = true;
+    checkSections();
+  } else {
+    status.textContent = '✗';
+    status.className = 'status incorrect';
+  }
+}
+
+function checkSections() {
+  let completedSections = 0;
+
+  sectionConfigs.forEach(section => {
+    if (section.keys.every(k => enteredCodes[k])) {
+      completedSections++;
+      const firstInput = document.querySelector(`input[data-key="${section.keys[0]}"]`);
+      const zone = firstInput?.closest('tr')?.querySelector('.zone-merged');
+
+      if (zone && !zone.dataset.done) {
+        zone.dataset.done = 'true';
+        zone.innerHTML += `<br><span style="color:red;font-weight:900;">${section.message}</span>`;
+      }
+    }
+  });
+
+  if (completedSections === sectionConfigs.length) {
+    document.getElementById('final-stage').style.display = 'block';
+  }
+}
+
+function attachEnterValidation(input, handler) {
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      handler();
+    }
+  });
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('input[data-key]').forEach(input => {
+    input.addEventListener('input', () => {
+      const status = input.closest('tr').querySelector('.status');
+      status.textContent = '';
+      status.className = 'status';
+    });
+
+    attachEnterValidation(input, () => validateInput(input));
+  });
+
+  const outlierInput = document.getElementById('outlier-input');
+  const outlierStatus = document.getElementById('outlier-status');
+  const escapeStage = document.getElementById('escape-stage');
+
+  function validateOutlier() {
+    if (outlierInput.value === 'FERAL') {
+      outlierStatus.textContent = '✓';
+      outlierStatus.style.color = 'green';
+      escapeStage.style.display = 'block';
+      outlierInput.disabled = true;
+    } else {
+      outlierStatus.textContent = '✗';
+      outlierStatus.style.color = 'red';
+    }
+  }
+
+  attachEnterValidation(outlierInput, validateOutlier);
+  outlierInput.addEventListener('change', validateOutlier);
+  outlierInput.addEventListener('blur', validateOutlier);
+});
+
+console.assert(Object.keys(correctCodes).length === 20, 'Expected 20 codes');
+</script>
+</body>
+</html>
